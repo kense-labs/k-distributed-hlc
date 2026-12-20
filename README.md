@@ -1,6 +1,6 @@
 # k-distributed-hlc
 
-K0786 · 混合逻辑时钟 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0786 · 混合逻辑时钟 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 混合逻辑时钟(HLC)接收合并器，校验远程物理时钟漂移不超 max_drift，并保证合并后 (pt, lc) 严格大于本地与远程时间戳。
 
@@ -11,7 +11,7 @@ K0786 · 混合逻辑时钟 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import distributed_hlc;`：
 
 ```sh
-k add kense-labs/k-distributed-hlc --version "^0.1.0"
+k add kense-labs/k-distributed-hlc --version "^0.1.1"
 k lock
 k audit
 ```
