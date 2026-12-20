@@ -1,4 +1,4 @@
-namespace core;
+namespace distributed_hlc_core;
 
 import std;
 

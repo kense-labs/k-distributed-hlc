@@ -1,7 +1,7 @@
 namespace distributed_hlc;
 
 import std;
-import .internal.core;
+import .internal.distributed_hlc_core;
 
 struct HlcStamp {
     ok: bool = false,
@@ -23,7 +23,7 @@ fn merge_timestamp(now_pt: i64, loc_pt: i64, loc_lc: i64, msg_pt: i64, msg_lc: i
     if abs(msg_pt - now_pt) > max_drift {
         return HlcStamp { ok: false, rc: 2, pt: loc_pt, lc: loc_lc };
     }
-    let new_pt = core::max3(now_pt, loc_pt, msg_pt);
+    let new_pt = distributed_hlc_core::max3(now_pt, loc_pt, msg_pt);
     var new_lc: i64 = 0;
     if new_pt == loc_pt && new_pt == msg_pt {
         new_lc = (if loc_lc > msg_lc { loc_lc } else { msg_lc }) + 1;
