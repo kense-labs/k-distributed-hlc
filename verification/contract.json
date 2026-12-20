@@ -2,7 +2,7 @@
   "scope": "混合逻辑时钟(HLC)接收合并器，校验远程物理时钟漂移不超 max_drift，并保证合并后 (pt, lc) 严格大于本地与远程时间戳。",
   "domain": "本地物理时钟 5、远程物理时钟 2..9、最大漂移 2 与逻辑计数共 32 组 HLC 合并。",
   "mutant": [
-    "    if new_pt == loc_pt && new_pt == msg_pt {",
-    "    if new_pt == loc_pt {"
+    "    if abs(msg_pt - now_pt) > max_drift {",
+    "    if abs(msg_pt - now_pt) >= max_drift {"
   ]
 }
