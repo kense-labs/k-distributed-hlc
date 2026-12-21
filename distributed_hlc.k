@@ -10,13 +10,13 @@ struct HlcStamp {
     lc: i64  = 0,
 }
 
-fn hlc_diagnostic(rc: i64) -> const u8[:] {
+inline fn hlc_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "negative HLC clock input"; }
     return "remote clock drift exceeds max_drift";
 }
 
-fn merge_timestamp(now_pt: i64, loc_pt: i64, loc_lc: i64, msg_pt: i64, msg_lc: i64, max_drift: i64) -> HlcStamp {
+inline fn merge_timestamp(now_pt: i64, loc_pt: i64, loc_lc: i64, msg_pt: i64, msg_lc: i64, max_drift: i64) -> HlcStamp {
     if now_pt < 0 || loc_pt < 0 || loc_lc < 0 || msg_pt < 0 || msg_lc < 0 || max_drift < 0 {
         return HlcStamp { ok: false, rc: 1, pt: loc_pt, lc: loc_lc };
     }
